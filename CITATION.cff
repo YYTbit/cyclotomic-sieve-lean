@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "When using this research note or its formal proofs, please cite this record with the version and the relevant theorem name."
+type: software
+title: "A sharp seven-translate threshold for exceptional triples at conductor nine"
+version: 1.0.0
+authors:
+  - family-names: "Yang"
+    given-names: "Yingtao"
+    affiliation: "School of Computer Science and Engineering, Sun Yat-sen University"
+    website: "https://github.com/YYTbit"
+keywords:
+  - Lean
+  - cyclotomic rings
+  - exceptional sequences
+  - Chinese remainder theorem
+  - local admissibility
+license: Apache-2.0
+repository-code: "https://github.com/YYTbit/cyclotomic-sieve-lean"
+date-released: 2026-12-27

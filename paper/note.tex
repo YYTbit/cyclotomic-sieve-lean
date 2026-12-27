@@ -1,0 +1,499 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt,headsep=8mm,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\usepackage[unicode=true]{hyperref}
+\definecolor{ink}{HTML}{143447}
+\definecolor{green}{HTML}{076857}
+\definecolor{copper}{HTML}{9D451E}
+\definecolor{pale}{HTML}{EDF5F3}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={A sharp seven-translate threshold for exceptional triples at conductor nine},
+pdfauthor={Yingtao Yang},pdfsubject={A local admissibility theorem and sharp cutoffs for conductor nine}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{green}\sffamily YINGTAO YANG}
+\fancyhead[R]{\small\color{ink}\sffamily EXCEPTIONAL SEQUENCES}
+\fancyfoot[L]{\small\color{ink}\sffamily Research note \quad$\cdot$\quad Lean 4.36.0}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1em}\setlength\parskip{2pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Adm}{\operatorname{Adm}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\step}[1]{\par\medskip\noindent{\sffamily\bfseries\color{green}#1}\par\smallskip}
+\newcommand{\key}[1]{\textcolor{green}{\texttt{#1}}}
+\newcommand{\rheadline}[1]{{\color{ink}\sffamily\bfseries\Large #1}\par}
+\begin{document}
+\thispagestyle{empty}
+\noindent {\small\color{green}\sffamily FORMAL NUMBER THEORY\hfill RESEARCH NOTE \quad 27 DECEMBER 2026}
+\par\smallskip{\color{green}\hrule height 0.7pt}\vspace{5mm}
+\begingroup\raggedright
+\noindent{\sffamily\bfseries\color{ink}\fontsize{24.88}{28}\selectfont
+A sharp seven-translate threshold for exceptional triples at conductor nine\par}
+\vspace{4mm}
+\noindent{\sffamily\large Yingtao Yang}\quad\href{https://github.com/YYTbit}{\texttt{@YYTbit}}\par
+\noindent{\small School of Computer Science and Engineering, Sun Yat-sen University}\par
+\endgroup
+\medskip
+
+\begin{abstract}
+In $\Z[\zeta_9]$ we give three positions with pairwise unit differences
+for which any seven translates of a common dilate pass every finite
+sieve as soon as they pass the single test at $\zeta_9\mapsto1$ in
+$\F_3$. Eight translates can defeat any predetermined triple.
+The lower bound uses a character of the additive group of $\F_{19}$
+with values in $\F_{457}^{\times}$. For seven affine rows with
+possibly different slopes we determine the maximum length when the
+positions can depend on the rows. We also give a short-list criterion
+for prime-power conductors. The proofs and the finite certificates
+are formalized in Lean 4.
+\end{abstract}
+
+\step{A first example}
+Write $\xi=\zeta_9$ and take the three positions $0,1,1+\xi$. All
+differences between distinct positions are units. Consider the seven rows
+\[
+   39\bigl(\{0,1,1+\xi\}+3j\bigr),\qquad 0\leq j\leq 6.
+\]
+At $\xi\mapsto1$ in $\F_3$ every entry becomes zero, so translating
+by $1$ avoids zero. But at $\xi\mapsto -2$ in $\F_{19}$ each row
+becomes three consecutive residues centred at $3j$. The seven rows
+cover the field. No translation clears both places. With only six rows
+the list has at most eighteen entries, too few to fill
+any other residue field. Can we choose a better triple? Theorem~\ref{th:robust}
+answers this question affirmatively and gives the sharp threshold.
+
+\step{The problem}
+Let $R$ be a commutative ring with identity. A finite family
+$A=(a_i)_{i\in I}$ is \emph{exceptional} here if $a_j-a_i$ is a unit for
+$i\ne j$. A family of size at least two can be normalized to begin with
+$0,1$ by an affine change with unit slope. The maximum length in a
+ring of integers is the classical Lenstra constant
+\cite{Lenstra,LM}. For a finite list $Y=(y_\ell)$ of offsets, let
+$\Adm(Y)$ mean that for every finite set $S$ of maximal ideals there
+exists $b\in R$ such that
+\[
+    b+y_\ell\notin\m \qquad(\m\in S,\ \text{all }\ell).
+\]
+The choice of $b$ may depend on $S$. Repetitions are allowed in $Y$.
+We seek the largest exceptional $A$ for which
+$Y=(u_j a_i+v_j)_{j\in J,i\in I}$ is admissible, with the affine
+rows $(u_j,v_j)$ prescribed. The translation is common to all rows.
+This is a local question. Even a successful sieve for every finite $S$
+does not produce a simultaneous tuple of primes.
+
+\newpage
+\noindent\rheadline{1\quad Exceptional sequences and finite sieves}
+
+For each maximal ideal $\m$, write $\pi_\m:R\to R/\m$ for the quotient
+map. One can satisfy a single place precisely when
+$\{\pi_\m(y_\ell)\}_\ell$ misses at least one class, whose negative
+then gives an allowed translation. Distinct maximal ideals are
+comaximal, so the Chinese remainder theorem combines the choices for
+any finite set of places. This proves
+\begin{equation}\label{eq:local}
+ \Adm(Y)\quad\Longleftrightarrow\quad
+ \{\pi_\m(y_\ell)\}_\ell\ne R/\m\quad\text{for every maximal ideal }\m.
+\end{equation}
+
+\begin{lemma}\label{lem:saturated}
+For an exceptional sequence $A$ of length $n$ in $R$ and $z\in R$,
+$\Adm(zA)$ holds if and only if $z$ belongs to every maximal ideal
+whose residue field has exactly $n$ elements.
+\end{lemma}
+\begin{proof}
+A unit maps to a nonzero element of any field. Therefore the $n$
+positions are distinct at every place. If $\pi_\m(z)=0$, the image
+of $zA$ is contained in $\{0\}$. Otherwise there are exactly $n$
+distinct images. They fill the field precisely when its size is $n$.
+Apply \eqref{eq:local}. Infinite residue fields cannot be filled.
+\end{proof}
+
+Fix a prime $p$, an integer $e\geq1$ and $N=p^e$. Set
+\[
+  R_N=\Z[X]/(\Phi_N(X)),\qquad \xi=X\bmod\Phi_N,\qquad
+  \rho:R_N\twoheadrightarrow\F_p,\quad \rho(\xi)=1 .
+\]
+Here $\Phi_N$ is the cyclotomic polynomial. Since $\Phi_N(1)=p$, the
+map is well defined. The geometric sequence of partial sums
+\begin{equation}\label{eq:geom}
+   s_i=1+\xi+\cdots+\xi^{i-1}\quad(0\leq i<p),\qquad s_0=0,
+\end{equation}
+is exceptional. Indeed, $s_j-s_i=\xi^i s_{j-i}$ for $j>i$, and
+$s_d$ is a cyclotomic unit for $0<d<p$. To see the last assertion,
+choose $l>0$ with $ld\equiv1\bmod N$. Multiplication by
+$1+\xi^d+\cdots+\xi^{(l-1)d}$ gives $s_{ld}=1$.
+The construction is classical \cite[Section 3, (3.1)]{Lenstra}. Moreover,
+$\rho(s_i)=i$, so every subset of $\F_p$ lifts to an exceptional
+subsequence.
+
+\begin{theorem}\label{th:one}
+For $z\in R_N$ the maximal length of an exceptional $A$ with
+$\Adm(zA)$ is $p$ if $\rho(z)=0$, and $p-1$ otherwise.
+\end{theorem}
+\begin{proof}
+Reduction by $\rho$ bounds every exceptional length by $p$. The list
+\eqref{eq:geom} ensures that all residue fields have size at least $p$.
+In a field of size $p$ the image $x$ of $\xi$ satisfies
+$x=x^{p^e}=1$. This reduction has kernel $\ker\rho$.
+Lemma~\ref{lem:saturated} gives the claim by taking the full list or
+its first $p-1$ entries.
+\end{proof}
+
+\newpage
+\noindent\rheadline{2\quad A finite optimization over the ramified field}
+
+Call an integer $B$ a valid bound if, for every prime power $q>1$,
+\begin{equation}\label{eq:gap}
+       N\mid q-1\quad\Longrightarrow\quad q\geq B .
+\end{equation}
+One may always take $B=N+1$. The restriction to prime powers can
+improve this choice.
+
+\begin{lemma}\label{lem:gap}
+Suppose $B$ satisfies \eqref{eq:gap}. If a list $Y$ in $R_N$ has
+fewer than $B$ entries, then
+\[
+    \Adm(Y)\quad\Longleftrightarrow\quad
+    \exists\beta\in\F_p\quad
+       \beta+\rho(y)\ne0\quad\text{for every entry }y\text{ in }Y.
+\]
+\end{lemma}
+\begin{proof}
+Consider a field image of $R_N$ and write $x$ for the image of $\xi$.
+Put $d=N/p$. We have $x^N=1$ and
+$\sum_{i=0}^{p-1}(x^d)^i=0$. If $x^d=1$, the latter identity forces
+characteristic $p$. Then $(x-1)^d=0$, so $x=1$ and the map factors
+through $\rho$. Otherwise $x$ has order $N$, since every proper
+divisor of $N$ divides $d$. A finite field of size $q$ containing
+such an element has $N\mid q-1$. Thus no finite residue field other
+than the one detected by $\rho$ can be covered by $Y$. Now apply
+\eqref{eq:local}.
+\end{proof}
+
+For $r$ prescribed rows, write $\bar u_j=\rho(u_j)$ and
+$\bar v_j=\rho(v_j)$. For each possible common translation
+$\beta$ put
+\[
+   D_\beta=\{t\in\F_p:\ \beta+\bar u_jt+\bar v_j\ne0
+                               \text{ for every }1\le j\le r\}.
+\]
+
+\begin{theorem}\label{th:main}
+If $rp<B$, then the largest length of an exceptional sequence $A$
+with $\Adm((u_j a_i+v_j)_{j,i})$ is
+\begin{equation}\label{eq:maximum}
+                       \max_{\beta\in\F_p}\card{D_\beta}.
+\end{equation}
+More generally, for a given family $A$ of length $n$ with $rn<B$,
+admissibility holds exactly when $\rho(A)\subseteq D_\beta$ for some
+$\beta$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:gap} to the $rn$ entries. This proves the
+fixed-family assertion. For an exceptional sequence the $n$ images
+under $\rho$ are distinct and $n\le p$, so $rp<B$ gives the upper
+bound. For the converse choose a maximizing $\beta$ and lift the whole
+set $D_\beta$ by \eqref{eq:geom}. The lifted family remains exceptional,
+and the fixed-family assertion applies. The empty family is allowed.
+\end{proof}
+
+The formula requires only $p$ choices of $\beta$. Each row with
+$\bar u_j\ne0$ forbids one value of $t$ for that choice. A zero slope
+either forbids all values or forbids none. Repeated exclusions count
+only once.
+
+\newpage
+\noindent\rheadline{3\quad The first failure at conductor nine}
+
+Specialize to $N=9$. The first integer $q>1$ congruent to $1$ modulo
+$9$ is $10$, which is not a prime power. The next is $19$, a prime.
+Consequently $B=19$ satisfies \eqref{eq:gap}. The homomorphism
+\[
+    \pi_{19}:R_9\twoheadrightarrow \F_{19},\qquad \xi\longmapsto-2
+\]
+exists because $(-2)^6+(-2)^3+1=57=3\cdot19$.
+It is surjective because integer constants reach every residue.
+Thus the bound is attained.
+
+\begin{theorem}\label{th:nine}
+Fix $n\in\{1,2,3\}$. For $r$ affine images of a prescribed exceptional
+sequence of length $n$ in $R_9$, testing only $\rho$ is sufficient for
+all choices of the sequence and rows if $r<\lceil19/n\rceil$.
+At $r=\lceil19/n\rceil$ this implication can fail even with a common
+nonzero slope and all shifts in $\ker\rho$.
+\end{theorem}
+\begin{proof}
+For $rn<19$ apply Lemma~\ref{lem:gap}. For the other direction take the
+first $n$ terms of $(0,1,1+\xi)$, use the slope $z_n$ below, and put
+$v_j=39nj$ for $0\leq j<r$. The table lists the resulting sets
+$z_n A+v_j$ after reduction. The indicated first failing row count is
+for this fixed pattern.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{ccclcc}
+\toprule
+$n$ & $z_n$ & image under $\rho$ & image under $\pi_{19}$ &
+last safe $r$ & first failure\\
+\midrule
+$1$ & $1$  & $\{0\}$   & $\{j\}$                   & $18$ & $19$\\
+$2$ & $1$  & $\{0,1\}$ & $\{2j,2j+1\}$             & $9$  & $10$\\
+$3$ & $39$ & $\{0\}$   & $\{3j-1,3j,3j+1\}$        & $6$  & $7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case $\beta=1$ works in $\F_3$. Since $39$ reduces to $1$
+in $\F_{19}$ and $1+\xi$ reduces to $-1$, the last column gives
+unions of consecutive integers covering $[0,18]$ modulo $19$.
+Thus the test at $\pi_{19}$ fails. Every shorter initial segment
+has at most eighteen entries and passes both the test at $\rho$ and,
+by the lemma, every finite sieve.
+\end{proof}
+
+\step{Why the choice of positions matters}
+The seven-row example concerns the prescribed triple $(0,1,1+\xi)$.
+It leaves room to choose a different triple. We now do so by using
+an element of the real cubic subfield, and prove a uniform guarantee
+for that choice. The distinction between testing a list and optimizing
+over lists will also matter when the slopes vary.
+\newpage
+\noindent\rheadline{4\quad A triple that survives seven translates}
+
+The previous counterexample depends on the shape of the triple.
+There is an exceptional triple for which the one-place test works
+uniformly for seven translates with a common slope. Every triple can fail with
+eight translates.
+
+\begin{theorem}\label{th:robust}
+Put $\alpha=\xi+\xi^{-1}$ in $R_9$ and $A_*=(0,1,\alpha)$.
+\begin{enumerate}
+\item This triple is exceptional. For every $z\in R_9$ and every list
+of seven shifts $v_1,\dots,v_7$, the offsets $(za+v_j)_{a\in A_*,j}$
+are admissible if and only if their images under $\rho$ miss a class.
+\item For every exceptional triple $A$ there are eight shifts
+$v_1,\dots,v_8\in\ker\rho$ such that $(39a+v_j)_{a\in A,j}$ is
+not admissible. All these offsets vanish under $\rho$.
+\end{enumerate}
+\end{theorem}
+
+For a finite set $T$ in an additive group, its covering number is the
+least number of translates covering the group \cite{BJR}. The first part
+of the theorem uses a lower bound for this number in $\F_{19}$.
+Here a character taking values in a second finite field gives a short
+certificate.
+
+\begin{lemma}\label{lem:seven}
+If $t\in\F_{19}$ satisfies $t^3-3t+1=0$, no seven translates of
+$\{0,1,t\}$ cover $\F_{19}$.
+\end{lemma}
+\begin{proof}
+The three roots are $3,7,9$. The following choices in the prime
+field $\F_{457}$ can be checked by direct exponentiation.
+\begin{center}
+\begin{tabular}{c|ccc}
+$t$ & $3$ & $7$ & $9$\\
+\midrule
+$y$ & $16$ & $215$ & $256$
+\end{tabular}\qquad
+$y\ne 1,\quad y^{19}=1,\quad 1+y+y^t=0.$
+\end{center}
+Since $y^{19}=1$, the function $\chi(a)=y^a$ is well defined on
+$\F_{19}$ and $\chi(a+b)=\chi(a)\chi(b)$. Its sum over the field
+is zero by translation by $1$. Its sum over each translated triple
+is also zero, by the last identity in the table.
+
+If seven translates covered all nineteen residues, remove one
+occurrence of each residue from the list of twenty-one entries.
+Two occurrences $b,c$ remain, possibly equal, with
+$\chi(b)+\chi(c)=0$. Raising $\chi(b)=-\chi(c)$ to the nineteenth
+power gives $1=-1$ in $\F_{457}$, a contradiction.
+\end{proof}
+
+To reproduce the choice of the auxiliary prime, factor $1+16+16^3$. The result is $9\cdot457$, and $16$ has order $19$ modulo $457$.
+The other two witnesses in the table are $16^{16}$ and $16^2$ modulo
+$457$.
+
+\newpage
+\noindent\rheadline{5\quad Proof of the sharp threshold}
+
+\begin{proof}[Proof of Theorem~\ref{th:robust}]
+The identity $\xi^6+\xi^3+1=0$ implies
+$\alpha^3-3\alpha+1=0$. This polynomial takes the values $1,-1$
+at $0,1$, respectively, so $\alpha$ and $\alpha-1$ are units.
+The triple $A_*$ is exceptional.
+
+For lists with at most $36$ entries, only the place detected by
+$\rho$ and places with residue field $\F_{19}$ need to be tested.
+Indeed, among $q\in[2,36]$ with $q\equiv1\bmod9$ the numbers $10$
+and $28$ are not prime powers. At each place of size $19$ the image
+of $\alpha$ is one of $3,7,9$. A zero slope gives at most seven
+distinct residues. With a nonzero slope, divide all entries by
+that slope and apply Lemma~\ref{lem:seven}. This proves the first
+assertion by \eqref{eq:local}.
+
+For the converse, reduce any exceptional triple by $\pi_{19}$.
+Its three entries are distinct and hence have the form
+$h+m\{0,1,t\}$ for some $m\ne0$ and $t\ne0,1$. For each possible
+$t$ the table gives a set $D$ of eight shifts such that
+$\{0,1,t\}+D=\F_{19}$. These equalities can be verified by taking the
+union of $D,1+D,t+D$ modulo $19$.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Values of $t$ & Shifts $D$\\
+\midrule
+$2,4,9,11,16,18$ & $0,3,5,8,10,12,15,17$\\
+$7,10,13$       & $0,2,5,8,10,13,16,18$\\
+$5,15$          & $0,3,6,9,12,15,16,18$\\
+$6,14$          & $0,4,7,8,11,15,16,18$\\
+$3,17$          & $0,4,5,9,10,14,15,18$\\
+$8$             & $0,3,4,9,13,15,17,18$\\
+$12$            & $0,2,4,8,13,14,17,18$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take integer representatives of $mD$ and multiply them by $39$
+to obtain $v_j$. The offsets $39a+v_j$ reduce to a covering of
+$\F_{19}$ because $39\equiv1\bmod19$. They vanish in $\F_3$
+because $3\mid39$. This finishes the proof.
+\end{proof}
+
+\step{Quantifiers}
+The triple in the first assertion is chosen before the common slope
+and shifts. In the second assertion the shifts may depend on the
+triple. Shorter lists of nonempty rows can be padded by repeats, so
+the seven-row guarantee includes those lengths. The theorem does not
+assert that one list of eight shifts defeats every possible triple.
+
+\newpage
+\noindent\rheadline{6\quad Seven affine rows with different slopes}
+
+If the slopes may vary, translating the exceptional triple itself
+changes the rows by different amounts. This supplies the extra
+choice needed to handle seven rows.
+
+\begin{lemma}\label{lem:mixed}
+Let $a_1,a_2,a_3\in\F_{19}$. If $u_1,\dots,u_7\in\F_{19}$
+are not all equal, then for any $v_1,\dots,v_7$ there exist
+$c,w\in\F_{19}$ such that
+\[
+          u_j(a_i+c)+v_j\ne w\qquad\text{for all }i,j.
+\]
+\end{lemma}
+\begin{proof}
+Group together the indices $j$ with $u_j=u_1$. Both this group
+and its complement have at most six members. Choose $w_0$ different
+from each of the at most eighteen values $u_j a_i+v_j$ from the
+first group. Set $w=w_0+u_1c$. Each position in each remaining row
+forbids just one value of $c$, since $u_j-u_1\ne0$. There are at
+most eighteen such exclusions. Choose any remaining $c$.
+\end{proof}
+
+\begin{theorem}\label{th:adaptive}
+In $R_9$ formula \eqref{eq:maximum} holds for seven arbitrary affine
+rows. When the maximum is three, a translate of $A_*$ attains it.
+\end{theorem}
+\begin{proof}
+Reduction under $\rho$ gives the upper bound. If the maximum is at
+most two, lift a maximizing $D_\beta$ by \eqref{eq:geom}. There are
+at most fourteen entries, so Lemma~\ref{lem:gap} applies.
+
+Suppose $D_\beta=\F_3$. The test under $\rho$ then passes for
+\emph{every} translate of $A_*$. Fix a place over $19$ with residue
+field of size $19$. If all seven slopes coincide there, the argument
+of Theorem~\ref{th:robust} applies with centre zero. Otherwise apply
+Lemma~\ref{lem:mixed} to choose a local centre whose translated triple
+leaves one residue uncovered.
+
+There are finitely many maps $R_9\to\F_{19}$, since the image of $\xi$
+determines each one. Different maps have different kernels, as all
+elements of $\F_{19}$ are images of integers. Their kernels are
+therefore pairwise comaximal. Interpolate the chosen centres by the
+Chinese remainder theorem to obtain one $c\in R_9$. The triple
+$A_*+c$ remains exceptional and passes all necessary local tests,
+because its seven rows have only twenty-one entries. Equation
+\eqref{eq:local} now yields the common translation required by each
+finite sieve.
+\end{proof}
+
+The centre $c$ is fixed once the rows are chosen. The common
+translation $b$ in the definition of admissibility can still depend
+on the finite set of ideals being tested.
+
+\newpage
+\noindent\rheadline{7\quad Formal verification and context}
+
+The Lean files use $k=e-1$, so their conductor is $p^{k+1}$.
+The ring is implemented using \texttt{AdjoinRoot} over the integer
+cyclotomic polynomial. In the notation of the code,
+\texttt{Admissible 1} applied to the array of offsets implements
+$\Adm$. A direct calculation in the explicit quotient by
+$X^6+X^3+1$ also supplies the exceptional triple $(0,1,-t)$ with
+$t=-(\xi+\xi^8)$ and $t^3-3t-1=0$.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textsf{Lean module and declaration} & \textsf{Result}\\
+\midrule
+\texttt{Simultaneous.admissible\_iff\_minimal} & Lemma~\ref{lem:saturated}\\
+\texttt{PrimePower.optimal} & Theorem~\ref{th:one}\\
+\texttt{ResidueGap.short\_iff} & Lemma~\ref{lem:gap}\\
+\texttt{AffineSieve.affine\_optimal} & Theorem~\ref{th:main}\\
+\texttt{SharpNine.short\_translation} & Common-slope sufficiency\\
+\texttt{SharpNine.exact\_examples} & Theorem~\ref{th:nine}, witnesses\\
+\texttt{SevenCover.no\_seven\_cover} & Lemma~\ref{lem:seven}\\
+\texttt{SevenFinal.sharp\_seven} & Theorem~\ref{th:robust}\\
+\texttt{SevenLocal.mixed\_slopes} & Lemma~\ref{lem:mixed}\\
+\texttt{SevenFinal.optimal\_seven} & Theorem~\ref{th:adaptive}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\texttt{AffineSieveNotes.lean} lists fully qualified names.
+With Lean 4.36.0 and the pinned Mathlib release, run
+\texttt{lake exe cache get}, then \texttt{lake build}.
+The axiom reports use only propositional extensionality,
+classical choice and quotient soundness. The finite cover check uses
+kernel reduction. The search that suggested the example is not trusted
+as a proof.
+
+\step{Relation to the motivating problem}
+The \href{https://www.goldbach.tech/?lang=en&lemma=L-goldbach-agf-highdeg-zzeta-nine-allspace-binary-conjecture\#library}{Our Goldbach task on $R_9$}
+asks for a sum of two prime elements for each target.
+With two prime entries $b+za_i$ and $b+za_j$ and $a_j-a_i$ a unit,
+their difference divided by this unit would supply such a sum, since
+negating a prime or multiplying by a unit preserves primality.
+This explains the constraint on the positions. Constellation results
+allowing a varying scale \cite{Kai} address a different quantifier.
+The fixed-target assertion remains open in this work.
+
+\step{Provenance}
+This research note and its Lean proofs were developed with substantial
+assistance from OpenAI GPT-6 through Codex, including mathematical
+exploration, code generation, verification and drafting. The note
+makes no priority claim. It records local checks and has no implied
+institutional endorsement or peer-review status.
+
+\vspace{-2mm}
+\begin{thebibliography}{9}\small
+\bibitem{Lenstra} H. W. Lenstra, Jr.
+\href{https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1977b/art.pdf}{Euclidean number fields of large degree}.
+\emph{Invent. Math.} \textbf{38} (1977), 237--254.
+\bibitem{LM} A. Leutbecher and J. Martinet.
+\href{https://www.numdam.org/item/AST_1982__94__87_0/}{Lenstra's constant and Euclidean number fields}.
+\emph{Ast\'erisque} \textbf{94} (1982), 87--131.
+\bibitem{BJR} B. Bollob\'as, S. Janson and O. Riordan.
+\href{https://doi.org/10.1002/rsa.20346}{On covering by translates of a set}.
+\href{https://arxiv.org/abs/0910.3815}{arXiv:0910.3815}.
+\bibitem{Kai} W. Kai, M. Mimura, A. Munemasa, S. Seki and K. Yoshino.
+\href{https://arxiv.org/abs/2012.15669}{Constellations in prime elements of number fields}.
+arXiv:2012.15669.
+\end{thebibliography}
+\end{document}

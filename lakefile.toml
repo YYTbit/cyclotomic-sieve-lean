@@ -1,0 +1,22 @@
+name = "cyclotomicSieve"
+version = "1.0.0"
+defaultTargets = ["AffineSieveNotes", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "AffineSieveNotes"
+roots = ["AffineSieveNotes", "ResidueBarrier", "Simultaneous", "PrimePower", "ResidueGap", "AffineSieve", "SharpNine", "SevenCover", "SevenLocal", "NineCriterion", "EightCover", "SevenFinal"]
+
+[lean_lib.leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

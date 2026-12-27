@@ -1,0 +1,9 @@
+A sharp seven-translate threshold for exceptional triples at conductor nine
+Yingtao Yang (杨颖涛) — School of Computer Science and Engineering,
+Sun Yat-sen University (中山大学计算机学院) — GitHub @YYTbit
+
+The Lean sources use Mathlib under its Apache 2.0 license. The exceptional
+sequence construction is classical. See Lenstra (1977), Section 3, (3.1).
+The formalization, search for examples and manuscript were developed with
+substantial assistance from OpenAI GPT-6 through Codex. No institutional
+endorsement, peer review, site acceptance, or priority is implied.

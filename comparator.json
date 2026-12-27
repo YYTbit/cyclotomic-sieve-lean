@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CyclotomicSieve.common_seven",
+    "CyclotomicSieve.obstruction_eight",
+    "CyclotomicSieve.optimal_seven",
+    "CyclotomicSieve.first_examples",
+    "CyclotomicSieve.two_places",
+    "CyclotomicSieve.affine_optimal",
+    "CyclotomicSieve.short_list",
+    "CyclotomicSieve.one_row",
+    "CyclotomicSieve.unit_criterion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

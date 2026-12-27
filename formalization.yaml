@@ -1,0 +1,71 @@
+version: "v0.4"
+project:
+  name: "A sharp seven-translate threshold for exceptional triples at conductor nine"
+  description: >-
+    For exceptional sequences in cyclotomic rings, a finite sieve asks for a
+    single translation avoiding every maximal ideal in a given finite set.
+    At conductor nine a fixed exceptional triple passes every such sieve
+    for seven translates of any common dilate whenever its reduction misses
+    a class at the ramified place. Every prescribed exceptional triple has an
+    eight-translate obstruction. When the positions may depend on seven
+    arbitrary affine rows, an explicit maximum over the field of order three
+    gives the optimal length. The project includes a short-list theorem at
+    prime power conductors.
+  authors:
+    - name: "Yingtao Yang"
+      github: "YYTbit"
+  responsible_maintainers:
+    - name: "Yingtao Yang"
+      github: "YYTbit"
+  license: "Apache-2.0"
+sources:
+  - title: "A sharp seven-translate threshold for exceptional triples at conductor nine"
+    authors: ["Yingtao Yang"]
+    type: "original-proof"
+    relationship: "other"
+    location: "Solution.lean and paper/note.pdf in this repository"
+    note: >-
+      Developed jointly with the exposition in this repository. This describes
+      the origin of the proofs and does not assert bibliographic priority.
+  - title: "Euclidean number fields of large degree"
+    authors: ["H. W. Lenstra, Jr."]
+    type: "article"
+    relationship: "background"
+    id: "https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1977b/art.pdf"
+    location: "Section 3, (3.1)"
+    note: "Classical exceptional sequence of geometric sums."
+  - title: "On covering by translates of a set"
+    authors: ["Béla Bollobás", "Svante Janson", "Oliver Riordan"]
+    type: "article"
+    relationship: "background"
+    id: "https://doi.org/10.1002/rsa.20346"
+    note: "Terminology and context for covering by translates."
+  - title: "Binary Goldbach problem over the ninth cyclotomic ring"
+    type: "problem statement"
+    id: "https://www.goldbach.tech/?lang=en&lemma=L-goldbach-agf-highdeg-zzeta-nine-allspace-binary-conjecture#library"
+    relationship: "background"
+    note: "Motivating question only. The local results give no prime representation theorem."
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11R18", "11B13"]
+status:
+  scope: "Finite sieves for affine configurations. All nine compared declarations are proved."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6"]
+      framework: "Codex"
+      tool_setup: "Lean 4 with pinned Mathlib, finite searches and Python verification."
+      prompting_notes: >-
+        The human requested research on a public Goldbach project and dissemination
+        of genuine results. The agent formulated the local questions, found and
+        checked constructions, developed the proofs and drafted the exposition.
+  notes: "Substantial model assistance throughout the mathematical and expository work."
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Local Lean verification of the solution and its axiom dependencies, numerical
+    cross-checks and agent review of the statements. No human peer review claimed.

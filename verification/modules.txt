@@ -1,0 +1,43 @@
+--- ResidueBarrier
+'YYTbit.ResidueBarrier.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.ResidueBarrier.optimal_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- Simultaneous
+'YYTbit.ResidueBarrier.admissible_iff_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- PrimePower
+'YYTbit.PrimePower.global_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- ResidueGap
+'YYTbit.PrimePower.residue_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.gap_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.short_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- AffineSieve
+'YYTbit.PrimePower.affine_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.affine_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.six_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- SharpNine
+'YYTbit.PrimePower.Nine.short_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.Nine.exact_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- SevenCover
+'YYTbit.PrimePower.Nine.no_seven_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- SevenLocal
+'YYTbit.PrimePower.Nine.local_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- NineCriterion
+'YYTbit.PrimePower.Nine.two_place_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.Nine.exceptional_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- EightCover
+'YYTbit.PrimePower.Nine.eight_obstructs' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- SevenFinal
+'YYTbit.PrimePower.Nine.common_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.Nine.sharp_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.Nine.optimal_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- AffineSieveNotes
+'YYTbit.ResidueBarrier.admissible_iff_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.short_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.affine_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.Nine.short_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.Nine.exact_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.Nine.two_place_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.Nine.no_seven_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.Nine.sharp_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YYTbit.PrimePower.Nine.optimal_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
